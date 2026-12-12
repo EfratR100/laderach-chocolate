@@ -1,0 +1,157 @@
+/* כותרות של אזורים באתר */
+.section-title {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 3.5%;
+}
+
+.section-title h2 {
+    color: var(--brown-dark);
+    font-size: 180%;
+    margin-bottom: 1%;
+}
+
+.section-title p {
+    color: var(--brown);
+    font-size: 110%;
+}
+
+/* אזור הקטגוריות */
+.chocolates-section {
+    padding: 4% 10%;
+}
+
+
+/* תצוגת הקטגוריות */
+.categories-container {
+    display: flex;
+    justify-content: space-between; /*יוצרת רווחים בין הקטגוריות*/
+    flex-wrap: wrap;
+}
+
+/* כרטיס קטגוריה */
+.category-card {
+    width: 28%;
+    text-align: center;
+    margin-bottom: 3%;
+}
+
+/* קישור הקטגוריה */
+.category-card a {
+    display: block;
+    text-decoration: none;
+}
+
+/* תמונת הקטגוריה */
+.category-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    object-fit: cover; /*גורמת לתמונה למלא את כל השטח שהוקצה לה, גם אם צריך לחתוך חלקים ממנה*/
+    display: block;
+    border-radius: 2%;
+    transition: transform 0.4s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.08); /*מגדיל את התמונה*/
+}
+
+.category-card {
+    overflow: hidden; /*אם משהו יוצא מגבולות האלמנט, החלק שיוצא לא יוצג.*/
+    border-radius: 2%;
+}
+
+/* שם הקטגוריה */
+.category-card h3 {
+    color: var(--brown-dark);
+    font-size: 120%;
+    margin-top: 5%;
+}
+
+/* אזור המוצרים המועדפים */
+.favorites-section {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 4% 5% 6%;
+}
+
+/* כרטיס מוצר מועדף */
+.favorites-section .product {
+    width: 23%;
+    text-align: center;
+    padding: 1.5%;
+    margin: 0;
+}
+
+/* קישור המוצר */
+.favorites-section .product a {
+    display: block;
+    text-decoration: none;
+}
+
+/* תמונת המוצר */
+.favorites-section .product img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain; /*מציג את כל התמונה, בלי לחתוך ממנה חלקים*/
+    display: block;
+}
+
+/* שם המוצר */
+.favorites-section .product h3 {
+    color: var(--brown-dark);
+    font-size: 115%;
+    margin: 5% 0 2%;
+}
+
+/* מחיר המוצר */
+.favorites-section .product .price {
+    color: var(--brown);
+    font-size: 110%;
+    font-weight: bold;  /*הופך את הכיתוב למודגש*/
+}
+
+/* התאמה לטאבלטים */
+@media (max-width: 56.25em) {
+
+    .category-card {
+        width: 31%;
+    }
+
+    .favorites-section .product {
+        width: 47%;
+        margin-bottom: 3%;
+    }
+
+}
+
+/* התאמה לטלפונים */
+@media (max-width: 37.5em) {
+
+    .chocolates-section {
+        padding: 5% 3%; /*נותן רווח כדי שהתוכן לא יהיה צמוד לקצוות*/
+    }
+
+    .category-card {
+        width: 47%; /*כדי שיופיע שתי קטגוריות בשורה*/
+    }
+
+    .category-card h3 {
+        font-size: 105%; /*מקטינים את הכיתוב*/
+    }
+
+    .favorites-section {
+        padding: 5% 3%;
+    }
+
+    .favorites-section .product {
+        width: 47%;
+        padding: 2%;
+    }
+
+    .section-title h2 {
+        font-size: 150%;
+    }
+
+}

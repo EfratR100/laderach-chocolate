@@ -1,0 +1,104 @@
+/* עיצוב אזור אישור ההזמנה */
+.success-section {
+    width: 70%;
+    margin: 8% auto;
+    padding: 6%;
+    background-color: var(--white);
+    border-radius: 2%;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+/* כותרת */
+.success-section h1 {
+    color: var(--brown-dark);
+    font-size: 200%;
+    margin-bottom: 3%;
+}
+
+/* פסקאות */
+.success-section p {
+    color: var(--brown);
+    font-size: 120%;
+    margin-bottom: 3%;
+}
+
+/* כפתור חזרה לדף הבית */
+.home-button {
+    display: inline-block;
+    margin-top: 3%;
+    padding: 2% 5%;
+    background-color: var(--brown);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 2%;
+    font-size: 110%;
+}
+
+.home-button:hover {
+    background-color: var(--brown-dark);
+}
+
+/* סימן וי של אישור */
+.success-check {
+    width: 18%;
+    aspect-ratio: 1 / 1;
+    margin: 5% auto;
+    background-color: var(--brown);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center; /*השורה הזאת ממקמת את התוכן במרכז לגובה*/
+    justify-content: center;  /*ממקמת את התוכן במרכז לרוחב*/
+    font-size: 600%;
+    font-weight: bold;
+
+    animation: check-appear 0.8s ease;
+}
+
+/* אנימציית הופעת הוי */
+@keyframes check-appear {
+    0% {
+        transform: scale(0); /*סימן הווי מתחיל בגודל אפס, כלומר עדיין לא רואים אותו*/
+    }
+
+    70% {
+        transform: scale(1.2);/*סימן הווי גדל ל־120% מהגודל המקורי שלו*/
+    }
+
+    100% {
+        transform: scale(1);/*הוא חוזר לגודל הרגיל שלו*/
+    }
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 56.25em) {
+    .success-section {
+        width: 80%; /*האזור הלבן גדל*/
+    }
+}
+
+/* התאמה לטלפונים */
+@media (max-width: 37.5em) {
+    .success-section {
+        width: 90%;
+        padding: 5%;
+        margin: 10% auto;
+    }
+
+    .success-section h1 {
+        font-size: 160%;
+    }
+
+    .success-section p {
+        font-size: 105%;
+    }
+
+   /* .gift-box {
+        width: 40%;
+    }*/
+}
+/*אלמנט מסוג block תופס את כל הרוחב הזמין של השורה שלו, גם אם התוכן שלו קטן
+display: inline-block- כאן האלמנט תופס רק את המקום שהוא צריך, לפי התוכן והרווח הפנימי שלו 
+- justify-content – מסדר לפי הכיוון הראשי.
+- align-items – מסדר לפי הכיוון הנגדי.*/

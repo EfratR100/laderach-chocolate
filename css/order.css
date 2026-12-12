@@ -1,0 +1,166 @@
+/* אזור ההזמנה */
+.order {
+    padding: 4% 5%;
+    text-align: center;
+}
+
+/* כותרת דף ההזמנה */
+.order-title {
+    margin-bottom: 4%;
+}
+
+.order-title h1 {
+    color: var(--brown-dark);
+    font-size: 200%;
+    margin-bottom: 2%;
+}
+
+.order-title p {
+    color: var(--brown);
+    font-size: 115%;
+}
+
+/* טופס ההזמנה */
+.order-form {
+    width: 60%;
+    margin: 0 auto;
+    padding: 4%;
+    background-color: var(--white);
+    border-radius: 2%;
+    box-shadow: var(--shadow);
+    text-align: right;
+    position: relative;
+}
+
+/* כותרות בתוך הטופס */
+.order-form h2 {
+    color: var(--brown);
+    font-size: 140%;
+    margin: 4% 0 3%;
+}
+
+/* קבוצת שדות */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 3%;
+}
+
+/* שמות השדות */
+.form-group label {
+    color: var(--brown-dark);
+    font-weight: bold;
+    margin-bottom: 1%;
+}
+
+/* תיבות מילוי */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 2%;
+    font-family: Arial, sans-serif;
+    font-size: 100%;
+    border: 1px solid var(--border);
+    border-radius: 2%;
+}
+
+/* תיבות בחירה */
+.radio-option {
+    display: flex;
+    align-items: center; /*מיישר את האלמנטים למרכז מבחינת הגובה שלהם*/
+    margin-top: 2%;
+}
+
+.radio-option input {
+     width: auto;
+    margin-left: 2%;
+}
+
+/* אישור ההזמנה */
+.approval-group {
+    display: flex;
+    align-items: center;
+    margin-top: 4%;
+}
+
+.approval-group input {
+    margin-left: 2%;
+}
+
+.approval-group label {
+    color: var(--brown-dark);
+}
+
+/* כפתורי הטופס */
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5%;
+}
+
+.form-buttons button {
+    width: 47%;
+    padding: 2%;
+    border: none;
+    border-radius: 2%;
+    font-size: 110%;
+    font-weight: bold;
+    cursor: pointer;/*כשמעבירים את העכבר מעל הכפתור, הסמן משתנה לצורת יד*/
+}
+
+/* כפתור איפוס */
+.reset-button {
+    background-color: var(--cream);
+    color: var(--brown-dark);
+}
+
+/* כפתור שליחה */
+.submit-button {
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+/* מעבר עכבר על הכפתורים */
+.reset-button:hover {
+    background-color: var(--border);
+}
+
+.submit-button:hover {
+    background-color: var(--brown-dark);
+}
+
+/* התאמה לטאבלטים */
+@media (max-width: 56.25em) {
+
+    .order-form {
+        width: 80%;
+    }
+
+}
+
+/* התאמה לטלפונים */
+@media (max-width: 37.5em) {
+
+    .order {
+        padding: 5% 3%;
+    }
+
+    .order-form {
+        width: 100%;
+        padding: 5%;
+    }
+
+    .order-title h1 {
+        font-size: 170%;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+        gap: 3%;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+}

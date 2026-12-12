@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הזמנה</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/order.css">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../files/image/logo.jpg" alt="לוגו - מעבר לדף הבית">
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="../index.html">בית</a>
+            <a href="pralines.html">פרלינים</a>
+            <a href="gifts.html">מתנות</a>
+            <a href="chocolateSnacks.html">חטיפי שוקולד</a>
+        </nav>
+    </header>
+    <main>
+        <section class="order section">
+            <div class="order-title">
+                <h1>הזמנת שוקולד</h1>
+                <p>
+                    כמה פרטים קטנים והפינוק המתוק שלכם בדרך!
+                </p>
+            </div>
+            <!-- טופס הזמנה -->
+            <form class="order-form" 
+                action="success.html" 
+                method="get">
+
+                <h2>פרטים אישיים</h2>
+
+                <!-- שם מלא -->
+                <div class="form-group">
+                    <label for="full-name">שם מלא:</label>
+                       <!-- סוג הקלט -->
+                        <!-- pattern-מאפשר אותיות בעברית, אנגלית, רווח ומקף -->
+                    <input type="text"
+                         id="full-name"   
+                         name="fullName" 
+                         placeholder="הכניסו שם מלא" 
+                         required 
+                         minlength="2"
+                         maxlength="40" 
+                         autocomplete="name"
+                         pattern="[\u0590-\u05FFa-zA-Z\s'-]+" 
+                         title="יש להזין שם תקין"> <!--מופיע כשעומדים על השדה, וגם הודעת שגיאה-->
+                         
+                </div>
+
+
+                <!-- טלפון -->
+                <div class="form-group">
+                    <label for="phone">מספר טלפון:</label>
+
+                    <input type="tel" 
+                         id="phone" 
+                         name="phone" 
+                         placeholder="0501234567" 
+                         autocomplete="tel"
+                         required pattern="0[0-9]{8,9}" /*חייב להתחיל ב-0, כל ספרה בין 0 ל-9, בין 8 ל-9 ספרות*/
+                         title="יש להזין מספר טלפון ישראלי תקין">
+                </div>
+
+
+                <!-- כתובת מייל -->
+                <div class="form-group">
+                    <label for="email">כתובת מייל:</label>
+
+                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required autocomplete="email">
+                </div>
+
+
+                <h2>פרטי ההזמנה</h2>
+
+                <!-- כמות -->
+                <div class="form-group">
+                    <label for="quantity">כמות:</label>
+
+                    <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+                </div>
+
+
+                <!-- תאריך אספקה -->
+                <div class="form-group">
+                    <label for="date">תאריך אספקה מבוקש:</label>
+
+                    <input type="date" id="date" name="deliveryDate" required>
+                </div>
+
+
+                <!-- אופן קבלת ההזמנה -->
+                <div class="form-group">
+
+                    <label>אופן קבלת ההזמנה:</label>
+
+                    <div class="radio-option">
+                        <!-- יוצר כפתור בחירה עגול, המשתמש יכול לבחור אפשרות אחת מתוך כמה אפשרויות.-->
+                        <!-- שני הכפתורים קבלו את אותו שם, המשתמש יכול לבחור רק אפשרות אחת מתוך השתיים-->
+                        <!-- value-מגדיר איזה ערך יישלח אם המשתמש בחר באפשרות הזאת-->
+                        <input type="radio"
+                            id="pickup" 
+                            name="delivery" 
+                            value="איסוף עצמי" 
+                            required>
+
+                        <label for="pickup">איסוף עצמי</label>
+                    </div>
+
+                    <div class="radio-option">
+                        <input type="radio" id="delivery" name="delivery" value="משלוח">
+
+                        <label for="delivery">משלוח</label>
+                    </div>
+
+                </div>
+
+
+                <!-- כתובת למשלוח -->
+                <h2>כתובת למשלוח</h2>
+
+                <div class="form-group">
+                    <label for="city">עיר:</label>
+
+                    <input type="text" id="city" name="city" placeholder="הכניסו שם עיר" autocomplete="address-level2">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="street">רחוב:</label>
+
+                    <input type="text" id="street" name="street" placeholder="הכניסו שם רחוב" autocomplete="street-address">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="house-number">מספר בית:</label>
+
+                    <input type="number" id="house-number" name="houseNumber" placeholder="מספר בית" min="1">
+                </div>
+
+
+                <!-- הערות -->
+                <div class="form-group">
+                    <label for="notes">הערות נוספות:</label>
+                    <!--מאפשר לכתוב טקסט ארוך-->
+                    <textarea id="notes" name="notes" rows="4" maxlength="300"
+                        placeholder="אפשר לכתוב כאן בקשות מיוחדות..."></textarea>
+                </div>
+
+
+                <!-- אישור פרטי ההזמנה -->
+                <div class="approval-group">
+
+                    <input type="checkbox" id="approval" name="approval" value="מאשרת" /*הערך שיישלח כאשר התיבה מסומנת*/
+                        required>
+
+                    <label for="approval">
+                        אני מאשרת את פרטי ההזמנה
+                    </label>
+
+                </div>
+
+
+                <!-- כפתורי הטופס -->
+                <div class="form-buttons">
+
+                    <button type="reset" class="reset-button">
+                        איפוס הטופס
+                    </button>
+
+                    <button type="submit" class="submit-button">
+                        שליחת הזמנה
+                    </button>
+
+                </div>
+            </form>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+
+            <section class="footer-about">
+                <h3>קצת עלינו</h3>
+                <p>
+                    הכול התחיל מאהבה גדולה לשוקולד, שהפכה עם השנים לסיפור של טעם, יצירתיות ומסורת שווייצרית,<br>
+                    מאז 1962 אנחנו ממשיכים ליצור שוקולד מיוחד, כזה שפשוט כיף ליהנות ממנו בכל ביס.
+                </p>
+                <a href="about.html">קראו עוד</a>
+            </section>
+
+            <section class="footer-contact">
+                <h3>צרו קשר</h3>
+                <p>דוא"ל: info@laderach-chocolate.com</p>
+                <p>טלפון: 03-555-1234</p>
+            </section>
+
+        </div>
+        <div>
+            <a class="price-pdf" href="../files/pdf/menu.pdf" download>
+                להורדת המחירון
+            </a>
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 כל הזכויות שמורות</p>
+        </div>
+    </footer>
+</body>
+
+</html>

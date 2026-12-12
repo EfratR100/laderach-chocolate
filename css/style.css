@@ -1,0 +1,177 @@
+/* משתנים של צבעי האתר */
+:root {   /*מייצג את האלמנט הראשי של מסמך ה-HTML, כלומר את תגית <html>*/
+    --brown-dark: #3b2118;
+    --brown: #70432f;
+    --brown-light: #a8795c;
+    --cream: #f8f1e8;
+    --white: #ffffff;
+    --border: #e5d5c5;
+    /*מתנה של צל, הצל לא זז לצדדים, הצל זז מעט כלפי מטה, כמה הצל יהיה מטושטש*/
+    --shadow: 0 0.25em 0.9em rgba(59, 33, 24, 0.12);  /*מגדיר את הצבע-יהיה צבע חום כהה, ורמת השקיפות-0.12-צל שקוף מאד*/
+}
+
+/* עיצוב כללי של האתר */
+* {
+    box-sizing: border-box; /*כאשר מגדירים רוחב או גובה לאלמנט, הם כוללים גם את הרווח הפנימי ואת המסגרת*/
+}
+
+body {
+    margin: 0;  /*מבטל רווח חיצוני ופנימי*/
+    padding: 0;/**/
+    direction: rtl;
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--brown-dark);
+}
+
+/* כותרת עליונה */
+header {
+    display: flex;         /*מאפשר לסדר את האלמנטים*/
+    flex-direction: column; /*מסדר אותם אחד מתחת לשני*/
+    align-items: center;    /*ממקם אותם במרכז ביחס רוחב*/
+    justify-content: center; /*ממקם אותם במרכז ביחס לגובה*/
+    background-color: var(--white);
+    padding: 1.2% 5%;
+    /*כדי שהכותרת תשאר למעלה בזמן הגלילה*/
+    /*position: sticky; 
+    top: 0;
+    z-index: 10;*/
+    box-shadow: var(--shadow);
+}
+
+/* לוגו */
+.logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;/*ממרכזת את התוכן*/
+    align-items: center;
+    margin: 0 auto 0;
+}
+
+.logo a {
+    /*display: block; הופך את הקישור לקופסא, לא חייבים כי יש את הדיספלי פלקס*/
+    width: 17%;
+}
+
+.logo img {
+    width: 100%; 
+    height: auto;/*האורך בהתאם לרוחב*/
+    display: block; /*בשביל שלא יהיה רווח למטה*/
+}
+
+/* תפריט ניווט */
+.main-nav {
+    display: flex;/*ברירת מחדל -row*/
+    justify-content: flex-start;/*הצמדת הקישורים לתחילת השורה*/
+    align-items: center; /*ממרכזת את הקישורים לגובה*/
+    flex-wrap: wrap; /*מאפשר ירידה לשורה נוספת כשאין מקום בשורה*/
+    gap: 2.5%;  /*רווח בין קישור לקישור*/
+    width: 100%;
+    direction: ltr;
+}
+
+.main-nav a {
+    color: var(--brown-dark);
+    text-decoration: none; /*מסיר קו תחתון*/
+    font-size: 110%;
+    font-weight: bold;  /*טקסט מודגש*/  
+}
+
+.main-nav a:hover {  /*כאשר העכבר נמצא על האלמנט*/
+    color: var(--brown-light);
+}
+
+/* באנר עליון */
+.hero img {
+    width: 100%;
+    aspect-ratio: 3.2 / 1; /*קובעת את יחס הרוחב לגובה של התמונה*/
+    object-fit: cover;  /*התמונה תמלא את כל השטח, גם אם צריך לחתוך חלקים ממנה*/
+    display: block;
+}
+
+
+/* כותרת תחתונה */
+footer {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 1% 5% 1%;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around; /*יוצרת רווחים סביב כל אחד מהאזורים*/
+    flex-wrap: wrap;
+    gap: 2.5%; /*רווח בין אזורי התוכן*/
+}
+
+.footer-about,
+.footer-contact {
+    width: 45%;
+}
+
+footer h3 {
+    color: var(--white);
+    font-size: 125%;
+    margin-bottom: 1.5%;
+}
+
+footer p,
+footer a {
+    color: var(--cream);
+    font-size: 95%;
+    line-height: 1.8; /*מגדילה את המרווח בין השורות*/
+}
+
+footer a {
+    text-decoration: none;  /*מסירה את הקו התחתון*/
+}
+
+footer a:hover {
+    color: var(--brown-light);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 0.06em solid rgba(255, 255, 255, 0.25); /*קו גבול בחלק העליון, עובי הגבול, קו רציף, הצבע ורמת השקיפות*/
+    margin-top: 1%;
+    padding-top: 1%;
+    font-size: 90%;
+}
+
+/* קישור להורדת המחירון */
+.price-pdf {
+    color: var(--cream);
+    text-decoration: underline;
+    font-weight: bold;
+    font-size: 100%;
+    display: block;
+    text-align: left;
+}
+
+.price-pdf:hover {
+    color: var(--brown-light);
+}
+
+/* התאמה לטלפונים */
+@media (max-width: 37.5em) {
+
+    .main-nav a {
+        font-size: 90%;
+    }
+
+    .hero img {
+        aspect-ratio: 2.2 / 1;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-about,
+    .footer-contact {
+        width: 100%;
+    }
+
+}

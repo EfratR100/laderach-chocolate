@@ -1,0 +1,138 @@
+/* כותרת ותיאור העמוד */
+.page-intro {
+    text-align: center;
+    padding: 3.5% 5% 2.5%;
+}
+
+.page-intro h1 {
+    color: var(--brown-dark);
+    font-size: 200%;
+    margin-bottom: 1.5%;
+}
+
+.page-intro p {
+    color: var(--brown);
+    font-size: 112%;
+    line-height: 1.7; /*רווח בין השורות*/
+    max-width: 75%; /*הרוחב של התיאור לא יעלה על 75% מהרוחב של האלמנט שבתוכו הוא נמצא*/
+    margin: 0 auto;
+}
+
+/* אזור המוצרים */
+.products-section {
+    padding: 3% 4% 6%;
+}
+
+.products-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5% 2%;
+}
+
+/* עיצוב כרטיסי המוצרים */
+.product {
+    width: 29%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 1.5%;
+    border-radius: 13%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.product:hover {
+    transform: translateY(-2%);
+    box-shadow: var(--shadow);
+}
+
+/* קישור של המוצר */
+.product a {
+    display: block;
+    text-decoration: none;
+}
+
+/* תמונות המוצרים */
+.product img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    border-radius: 13%;
+    transition: transform 0.4s ease;
+    
+}
+
+.product:hover img {
+    transform: scale(1.04);
+}
+
+/* שמות המוצרים */
+.product h3 {
+    color: var(--brown-dark);
+    font-size: 115%;
+    font-weight: bold;
+    margin: 5% 0 4%;
+}
+
+/* מחירים */
+.product .price {
+    color: var(--brown-dark);
+    font-size: 110%;
+    font-weight: bold;
+}
+
+/* התאמה לטאבלטים */
+@media (max-width: 56.25em) {
+
+    .product {
+        width: 31%;
+    }
+    .page-intro p {
+        max-width: 90%;
+    }
+}
+
+/* התאמה לטלפונים */
+@media (max-width: 37.5em) {
+
+    .product {
+        width: 47%;
+        padding: 2%;
+    }
+
+    .product h3,
+    .product > p:first-of-type {
+        font-size: 95%;
+    }
+
+    .product .price {
+        font-size: 95%;
+    }
+
+    .page-intro {
+        padding: 5% 3%;
+    }
+
+    .page-intro h1 {
+        font-size: 165%;
+    }
+
+    .page-intro p {
+        max-width: 100%;
+        font-size: 100%;
+    }
+
+}
+
+/* צמצום אנימציות למי שהגדיר זאת במכשיר */
+@media (prefers-reduced-motion: reduce) { /*בודק אם המשתמש ביקש לצמצם תנועה ואנימציות*/ 
+
+    *,
+    *::before,  /**/
+    *::after {
+        animation-duration: 0.01ms !important; /*מקצר את משך האנימציה כמעט לאפס.*/
+        transition-duration: 0.01ms !important; /*מקצר את המעברים ההדרגתיים*/
+    }
+
+}
